@@ -1,8 +1,9 @@
 // Đổi số bản mỗi lần cập nhật
-const BAN='cham-1',GOC=['./','index.html','manifest.webmanifest','icon-192.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(BAN).then(c=>c.addAll(GOC)));self.skipWaiting()});
+const BAN='cham-2',GOC=['./','index.html','app.css','bai.js','app.js','tuan-1.js','tuan-2.js','tuan-3.js','manifest.webmanifest','icon-192.png'],
+ANH='mo-nguc cong tay-len tay-xuong vai-len vai-xuong mui-cai mui-ut tap buoc-1 buoc-2 buoc-3 nghe cay ban ao voi nguoi duong i-tho i-ngoi i-di i-an i-lam i-noi i-nha i-ngu'.split(' ').map(x=>'img/'+x+'.webp');
+self.addEventListener('install',e=>{e.waitUntil(caches.open(BAN).then(c=>c.addAll(GOC.concat(ANH).map(u=>new Request(u,{cache:'no-cache'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('cham-')&&x!=BAN).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!='GET')return;
-  const font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);if(u.origin!=location.origin&&!font)return;
-  const luu=x=>{if(x.ok||x.type=='opaque'){const y=x.clone();caches.open(BAN).then(c=>c.put(r,y))}return x};
-  e.respondWith(font?caches.match(r).then(m=>m||fetch(r).then(luu)):fetch(r,{cache:'no-cache'}).then(luu).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('./'))))});
+  const font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname),nha=u.origin==location.origin&&u.pathname.startsWith('/cham/');if(!nha&&!font)return;
+  const kho=caches.open(BAN),luu=x=>{if(x.ok||x.type=='opaque'){const y=x.clone();kho.then(c=>c.put(r,y))}return x},tim=()=>kho.then(c=>c.match(r,{ignoreSearch:true}));
+  e.respondWith(font||u.pathname.includes('/img/')?tim().then(m=>m||fetch(r).then(luu)):fetch(r,{cache:'no-cache'}).then(luu).catch(()=>tim().then(m=>m||kho.then(c=>c.match('./')))))});
