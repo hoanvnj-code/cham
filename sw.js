@@ -1,6 +1,6 @@
 // Đổi số bản mỗi lần cập nhật
-const BAN='cham-3',GOC=['./','index.html','app.css','bai.js','app.js','tuan-1.js','tuan-2.js','tuan-3.js','tuan-4.js','tuan-5.js','manifest.webmanifest','icon-192.png'],
-ANH='mo-nguc cong tay-len tay-xuong vai-len vai-xuong mui-cai mui-ut tap buoc-1 buoc-2 buoc-3 nghe cay ban ao voi nguoi duong an-nhin an-ngui an-nhai an-gap an-dat an-chan an-ong an-mam an-may an-chieu lam-viet lam-cua lam-ngoi lam-nhieu lam-ban i-tho i-ngoi i-di i-an i-lam i-noi i-nha i-ngu'.split(' ').map(x=>'img/'+x+'.webp');
+const BAN='cham-4',GOC=['./','index.html','app.css','bai.js','app.js','tuan-1.js','tuan-2.js','tuan-3.js','tuan-4.js','tuan-5.js','tuan-6.js','tuan-7.js','tuan-8.js','manifest.webmanifest','icon-192.png'],
+ANH='mo-nguc cong tay-len tay-xuong vai-len vai-xuong mui-cai mui-ut tap buoc-1 buoc-2 buoc-3 nghe cay ban ao voi nguoi duong an-nhin an-ngui an-nhai an-gap an-dat an-chan an-ong an-mam an-may an-chieu lam-viet lam-cua lam-ngoi lam-nhieu lam-ban noi-chia noi-tra noi-nghe noi-tho noi-thu nha-chan nha-ve nha-ro nha-cuoi nha-tay ngu-cua ngu-sang ngu-viet ngu-ra ngu-thu het-cay i-tho i-ngoi i-di i-an i-lam i-noi i-nha i-ngu'.split(' ').map(x=>'img/'+x+'.webp');
 self.addEventListener('install',e=>{e.waitUntil(caches.open(BAN).then(c=>c.addAll(GOC.concat(ANH).map(u=>new Request(u,{cache:'no-cache'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('cham-')&&x!=BAN).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!='GET')return;

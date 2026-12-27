@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <title>Chậm lại một nhịp</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Mỗi ngày một bài ngắn: thở, ngồi, đi, ăn, làm. Có hình, có tiếng dẫn, có chỗ ghi lại.">
+<meta name="description" content="Mỗi ngày một bài ngắn: thở, ngồi, đi, ăn, làm, nói, nhà, ngủ. Có hình, có tiếng dẫn, có chỗ ghi lại.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F8F6EF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1A191B" media="(prefers-color-scheme: dark)">
-<meta property="og:type" content="website"><meta property="og:url" content="https://hoanvnj-code.github.io/cham/"><meta property="og:title" content="Chậm lại một nhịp"><meta property="og:description" content="Mỗi ngày một bài ngắn: thở, ngồi, đi, ăn, làm. Có hình, có tiếng dẫn, có chỗ ghi lại."><meta property="og:image" content="https://hoanvnj-code.github.io/cham/anh-chia-se.jpg"><meta property="og:locale" content="vi_VN">
+<meta property="og:type" content="website"><meta property="og:url" content="https://hoanvnj-code.github.io/cham/"><meta property="og:title" content="Chậm lại một nhịp"><meta property="og:description" content="Mỗi ngày một bài ngắn: thở, ngồi, đi, ăn, làm, nói, nhà, ngủ. Có hình, có tiếng dẫn, có chỗ ghi lại."><meta property="og:image" content="https://hoanvnj-code.github.io/cham/anh-chia-se.jpg"><meta property="og:locale" content="vi_VN">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Chậm">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif+Display:wdth,wght@62.5..100,400..600&display=swap">
 <link rel="stylesheet" href="app.css">
@@ -26,8 +26,8 @@
 <div id="khoi-tho"><div class="san"><div class="nv" id="nv"><img id="h-a" alt=""><img id="h-b" alt=""><svg id="h-mt" viewBox="0 0 492 679" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g id="mt-in"><path d="M336 322 C358.2 317 384.1 318 397 318.6 L395 313 L410 322.5 L394 331 L397 325.2 C380.4 325.6 358.2 324 336 322 Z" fill="#2B5876"/></g><g id="mt-out"><path d="M410 350 C387.8 345 361.9 346 349 346.6 L351 341 L336 350.5 L352 359 L349 353.2 C365.6 353.6 387.8 352 410 350 Z" fill="#BF3F28"/></g></svg><svg id="h-mm" viewBox="0 0 666 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g id="mm-L-in"><g transform="scale(2 1)"><path d="M65 400 C60 355 61 302.5 61.6 263 L56 265 L65.5 250 L74 266 L68.2 263 C68.6 310 67 355 65 400 Z" fill="#2B5876"/></g></g><g id="mm-L-out"><g transform="scale(2 1)"><path d="M65 250 C60 295 61 347.5 61.6 387 L56 385 L65.5 400 L74 384 L68.2 387 C68.6 340 67 295 65 250 Z" fill="#BF3F28"/></g></g><g id="mm-R-in"><g transform="scale(2 1)"><path d="M271 400 C266 355 267 302.5 267.6 263 L262 265 L271.5 250 L280 266 L274.2 263 C274.6 310 273 355 271 400 Z" fill="#2B5876"/></g></g><g id="mm-R-out"><g transform="scale(2 1)"><path d="M271 250 C266 295 267 347.5 267.6 387 L262 385 L271.5 400 L280 384 L274.2 387 C274.6 340 273 295 271 250 Z" fill="#BF3F28"/></g></g></svg></div>
 <svg class="dong" id="dong" aria-hidden="true"><path id="s-in" fill="none" stroke="var(--in)" stroke-width="5" stroke-linecap="round"/><path id="s-out" fill="none" stroke="var(--out)" stroke-width="5" stroke-linecap="round"/><circle id="bi" r="11" fill="#fff" stroke="#1C1B1E" stroke-width="3"/></svg>
 <p class="pha"><span id="ten" aria-live="polite"></span><b id="so"></b></p></div>
-<div class="dk"><button type="button" class="chinh" id="chay">Bắt đầu</button><div class="phut" role="group" aria-label="Số phút"><button type="button" data-p="1">1</button><button type="button" data-p="2">2</button><button type="button" data-p="3">3</button><button type="button" data-p="5">5 phút</button></div><button type="button" id="tieng" aria-pressed="false">Tiếng dẫn: tắt</button></div></div>
-<div id="khoi-di"><div class="san"><div class="nv">
+<div class="dk"><button type="button" class="chinh" id="chay">Bắt đầu</button><div class="phut" id="phut1" role="group" aria-label="Tập bao lâu"></div><button type="button" id="tieng" aria-pressed="false">Tiếng dẫn: tắt</button></div></div>
+<div id="khoi-di"><div class="san"><div class="nv" id="nv3">
 <div id="b-hinh"><img id="b1" alt="Gót chân trước chạm đất"><img id="b2" alt="" style="opacity:0"><img id="b3" alt="" style="opacity:0"></div>
 <div id="n-hinh"><svg id="n-svg" viewBox="0 0 600 460" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Người phụ nữ nhắm mắt nghe, quanh đầu có năm vòng âm thanh"><path class="vg" data-i="0" d="M198.3 308.4 A104 104 0 0 1 401.7 308.4"/><path class="vg" data-i="1" d="M143.5 296.7 A160 160 0 0 1 456.5 296.7"/><path class="vg" data-i="2" d="M88.7 285.1 A216 216 0 0 1 511.3 285.1"/><path class="vg" data-i="3" d="M33.9 273.4 A272 272 0 0 1 566.1 273.4"/><path class="vg" data-i="4" d="M-20.8 261.8 A328 328 0 0 1 620.8 261.8"/><image id="n-anh" x="188" y="204" width="224" height="256"/></svg><button type="button" id="n-cham" aria-label="Chạm khi nghe được một tiếng"></button></div>
 <div id="g-hinh"><img id="g1" alt="Người phụ nữ ngồi trên ghế gỗ dưới bóng cây, ngước nhìn tán lá"></div>
@@ -45,7 +45,7 @@
 </main>
 <nav class="duoi" aria-label="Các phần"><a href="#" data-n="home">Hôm nay</a><a href="#bai" data-n="bai">Bài tập</a><a href="#so" data-n="so">Sổ của tôi</a></nav>
 <script>
-const BAN='3',TUAN=[],BAI={};
+const BAN='4',TUAN=[],BAI={};
 const cot=(t,v,m,u,den)=>`<div class="cot" style="--p:${(v/m).toFixed(3)}"><span>${t}</span><i${den?' class="den"':''}></i><b>${String(v).replace('.',',')}${u}</b></div>`;
 </script>
 <script src="tuan-1.js"></script>
@@ -53,6 +53,9 @@ const cot=(t,v,m,u,den)=>`<div class="cot" style="--p:${(v/m).toFixed(3)}"><span
 <script src="tuan-3.js"></script>
 <script src="tuan-4.js"></script>
 <script src="tuan-5.js"></script>
+<script src="tuan-6.js"></script>
+<script src="tuan-7.js"></script>
+<script src="tuan-8.js"></script>
 <script src="bai.js"></script>
 <script src="app.js"></script>
 </body>
